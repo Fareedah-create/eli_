@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=dacd6378-0b52-4b07-9370-e05d089dccc5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Ladies Initiative (ELi)</title>
+  <meta name="description" content="ELi is a community of ambitious women in engineering at UNILAG, here to connect, grow, create and make things happen.">
+  <meta name="theme-color" content="#DE3054">
+  <link rel="icon" type="image/svg+xml" href="assets/img/stamp.svg">
+  <link rel="preload" href="assets/fonts/Nightydemo.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Engineering Ladies Initiative, home">
+      <img src="assets/img/logo-horizontal.svg" alt="Engineering Ladies Initiative" width="220" height="74">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about">What we do</a>
+      <a href="#departments">Departments</a>
+      <a href="#teams">Teams</a>
+    </nav>
+    <a class="btn btn--pink nav__cta" href="#join">
+      <span class="only-wide">Join the community</span><span class="only-narrow">Join us</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <svg class="hero__ribbons" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-80 620 C 260 520, 380 300, 700 330 S 1160 640, 1520 420" />
+        <path d="M980 -40 C 1060 120, 1300 160, 1520 110" />
+      </svg>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <h1 class="display hero__title">
+            <span>For the girls,</span>
+            <span>by the girls,</span>
+            <span>with the girls</span>
+          </h1>
+          <p class="hero__lede">ELi is a community of ambitious women in engineering at UNILAG. We're here to connect, grow, create and make things happen, and we'd love for you to be part of it.</p>
+          <div class="hero__actions">
+            <a class="btn btn--pink btn--lg" href="https://chat.whatsapp.com/CxqAfQeJAL56uUae1wJ4FA" target="_blank" rel="noopener">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5Z" /></svg>
+              Join the WhatsApp community
+            </a>
+            <a class="btn btn--paper btn--lg" href="https://www.instagram.com/eliunilag" target="_blank" rel="noopener">Follow @eliunilag</a>
+          </div>
+        </div>
+
+        <figure class="sheet-wrap">
+          <div class="sheet" id="sheet">
+            <img class="sheet__stamp" src="assets/img/stamp.svg" alt="The ELi stamp logo" width="235" height="229">
+            <img class="sticker" data-x=".18" data-y=".2"  data-r="-9" data-w="30" style="--i:1" src="assets/img/hardhat.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".8"  data-y=".18" data-r="7"  data-w="30" style="--i:2" src="assets/img/goggles.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".16" data-y=".78" data-r="0"  data-w="23" style="--i:3" src="assets/img/gear-pink.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".82" data-y=".76" data-r="-4" data-w="26" style="--i:4" src="assets/img/blocks.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".5"  data-y=".88" data-r="6"  data-w="25" style="--i:5" src="assets/img/spring.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".07" data-y=".48" data-r="12" data-w="13" style="--i:6" src="assets/img/starburst.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".5"  data-y=".1"  data-r="0"  data-w="10" style="--i:7" src="assets/img/sparkle-fat.svg" alt="" draggable="false">
+            <img class="sticker" data-x=".93" data-y=".47" data-r="0"  data-w="12" style="--i:8" src="assets/img/sparkle-thin.svg" alt="" draggable="false">
+          </div>
+          <figcaption class="sheet__hint">
+            <span>Psst, the stickers move. Drag them around.</span>
+            <button class="btn btn--paper btn--sm" type="button" id="shuffle">Shuffle stickers</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- RIBBON -->
+    <div class="ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1440 190" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <path id="wave" d="M-40 120 C 180 30, 380 30, 600 100 S 1020 170, 1240 90 S 1440 40, 1560 80" />
+        </defs>
+        <use href="#wave" class="ribbon__edge" />
+        <use href="#wave" class="ribbon__band" />
+        <text class="ribbon__text" dy="7">
+          <textPath href="#wave" id="ribbonText" startOffset="0">Inclusive. Empowering. Creative. Forward-thinking. Vibrant. Supportive. Collaborative. Diverse. Visionary. Proactive. Adaptable. Welcoming. Passionate. Fun-loving. Caring. Trailblazing. Courageous. Impactful. Inclusive. Empowering. Creative. Forward-thinking. Vibrant. Supportive. Collaborative. Diverse. Visionary. Proactive. Adaptable. Welcoming. Passionate. Fun-loving. Caring. Trailblazing. Courageous. Impactful.</textPath>
+        </text>
+      </svg>
+    </div>
+
+    <!-- PILLARS -->
+    <section class="section pillars" id="about" aria-labelledby="about-title">
+      <div class="section__head">
+        <h2 class="display" id="about-title">What ELi is about</h2>
+        <p class="section__lede">Women in engineering don't always get the support they need to thrive. ELi is the community that gives it to them, and it stands on three things.</p>
+      </div>
+
+      <ul class="pillars__list">
+        <li class="pillar">
+          <div class="pillar__art blob blob--peri"><img src="assets/img/ruler.svg" alt="" width="392" height="391"></div>
+          <h3>Education</h3>
+          <p>Learning sessions and resources that explain hard things simply, the way a good friend would.</p>
+        </li>
+        <li class="pillar">
+          <div class="pillar__art blob blob--pink"><img src="assets/img/fist.svg" alt="" width="333" height="442"></div>
+          <h3>Empowerment</h3>
+          <p>Mentors and a network of women who have been where you are, and are cheering you on.</p>
+        </li>
+        <li class="pillar">
+          <div class="pillar__art blob blob--purple"><img src="assets/img/wrench.svg" alt="" width="692" height="246"></div>
+          <h3>Skill building</h3>
+          <p>Practical skills you can carry into your projects, internships and the career after.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section class="section depts" id="departments" aria-labelledby="dept-title">
+      <div class="depts__copy">
+        <h2 class="display" id="dept-title">Every engineering department is welcome</h2>
+        <p>Whichever corner of the faculty you're in, there are girls in ELi who get it. Not in engineering but curious? You're welcome too.</p>
+      </div>
+      <ul class="chips">
+        <li class="chip" style="--c:var(--pink)">Biomedical</li>
+        <li class="chip" style="--c:var(--purple)">Chemical</li>
+        <li class="chip" style="--c:var(--teal)">Civil and Environmental</li>
+        <li class="chip" style="--c:var(--orange)">Computer</li>
+        <li class="chip" style="--c:var(--peri)">Electrical and Electronics</li>
+        <li class="chip" style="--c:var(--yellow)">Mechanical</li>
+        <li class="chip" style="--c:var(--pink)">Metallurgical and Materials</li>
+        <li class="chip" style="--c:var(--teal)">Petroleum and Gas</li>
+        <li class="chip" style="--c:var(--purple)">Surveying and Geoinformatics</li>
+        <li class="chip" style="--c:var(--orange)">Systems</li>
+      </ul>
+    </section>
+
+    <!-- TEAMS -->
+    <section class="section teams" id="teams" aria-labelledby="teams-title">
+      <div class="section__head">
+        <h2 class="display" id="teams-title">The teams who make ELi happen</h2>
+        <p class="section__lede">ELi 4.0 is run by student volunteers across ten teams.</p>
+      </div>
+
+      <ul class="tags">
+        <li class="tag" style="--c:var(--pink);--on:#fff"><span class="tag__hello">Hello, we're</span><span class="tag__name">Content</span><span class="tag__job">We write the posts, threads and captions you see.</span></li>
+        <li class="tag" style="--c:var(--purple);--on:#fff"><span class="tag__hello">Hello, we're</span><span class="tag__name">Sponsorship</span><span class="tag__job">We find the partners who back ELi's programs.</span></li>
+        <li class="tag" style="--c:var(--teal)"><span class="tag__hello">Hello, we're</span><span class="tag__name">Marketing</span><span class="tag__job">We get the word out on campus and online.</span></li>
+        <li class="tag" style="--c:var(--yellow)"><span class="tag__hello">Hello, we're</span><span class="tag__name">Logistics</span><span class="tag__job">Venues, materials, and events that start on time.</span></li>
+        <li class="tag" style="--c:var(--orange)"><span class="tag__hello">Hello, we're</span><span class="tag__name">Training</span><span class="tag__job">We plan the learning sessions and workshops.</span></li>
+        <li class="tag" style="--c:var(--peri)"><span class="tag__hello">Hello, we're</span><span class="tag__name">Operations</span><span class="tag__job">We keep the whole initiative organized.</span></li>
+        <li class="tag" style="--c:var(--pink);--on:#fff"><span class="tag__hello">Hello, we're</span><span class="tag__name">Design</span><span class="tag__job">Graphics, stickers, and everything pretty.</span></li>
+        <li class="tag" style="--c:var(--purple);--on:#fff"><span class="tag__hello">Hello, we're</span><span class="tag__name">Quality Control</span><span class="tag__job">We check the details before anything goes out.</span></li>
+        <li class="tag" style="--c:var(--teal)"><span class="tag__hello">Hello, we're</span><span class="tag__name">External Relations</span><span class="tag__job">We build bridges with other communities.</span></li>
+        <li class="tag" style="--c:var(--yellow)"><span class="tag__hello">Hello, we're</span><span class="tag__name">Web Development</span><span class="tag__job">We build ELi's websites, this one included.</span></li>
+      </ul>
+
+      <p class="teams__note">
+        <img src="assets/img/hardhat.svg" alt="" width="861" height="557">
+        <span>Volunteer applications for ELi 4.0 have closed. Join the community to hear first when the next cohort opens.</span>
+      </p>
+    </section>
+
+    <!-- JOIN -->
+    <section class="section join" id="join" aria-labelledby="join-title">
+      <div class="join__panel">
+        <img class="join__deco join__deco--a" src="assets/img/sparkle-fat.svg" alt="">
+        <img class="join__deco join__deco--b" src="assets/img/gear-yellow.svg" alt="">
+        <h2 class="display" id="join-title">Come sit with us</h2>
+        <p>Connect with women in engineering, join the conversations, and be the first to know about new cohorts and events.</p>
+        <a class="btn btn--paper btn--lg" href="https://chat.whatsapp.com/CxqAfQeJAL56uUae1wJ4FA" target="_blank" rel="noopener">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.2-1.1A8.5 8.5 0 1 0 12 3.5Z" /></svg>
+          Join the WhatsApp community
+        </a>
+
+        <ul class="socials" aria-label="ELi on social media">
+          <li><a href="https://www.instagram.com/eliunilag" target="_blank" rel="noopener"><img src="assets/img/icon-instagram.svg" alt="" width="54" height="54"><span><b>Instagram</b>@eliunilag</span></a></li>
+          <li><a href="https://www.tiktok.com/@eliunilag" target="_blank" rel="noopener"><img src="assets/img/icon-tiktok.svg" alt="" width="54" height="54"><span><b>TikTok</b>@eliunilag</span></a></li>
+          <li><a href="https://x.com/eliunilag" target="_blank" rel="noopener"><img src="assets/img/icon-x.svg" alt="" width="54" height="55"><span><b>X</b>@eliunilag</span></a></li>
+          <li><a href="https://www.linkedin.com/company/engineering-ladies-initiative/" target="_blank" rel="noopener"><img src="assets/img/icon-linkedin.svg" alt="" width="54" height="55"><span><b>LinkedIn</b>Engineering Ladies Initiative</span></a></li>
+        </ul>
+      </div>
+      <p class="join__partner">Want to partner with or sponsor ELi? <a href="https://www.linkedin.com/company/engineering-ladies-initiative/" target="_blank" rel="noopener">Message us on LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/img/logo-horizontal.svg" alt="Engineering Ladies Initiative" width="220" height="74">
+    <p class="footer__motto">Government for the girls, by the girls, with the girls.</p>
+    <p class="footer__small">© 2026 Engineering Ladies Initiative</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

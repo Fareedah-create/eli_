@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+.next/
+build/
+out/
+
+# Env files — every variant, but keep the example templates
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Editor / OS
+*.local
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript build cache
+*.tsbuildinfo
