@@ -83,11 +83,29 @@ Prettier. Only mark a component `"use client"` when it actually uses hooks/refs/
 APIs (see `frontend/docs/decisions.md` for the current boundaries) — default to a plain
 Server Component otherwise.
 
+## Git rules
+
+- Never commit or push directly to `main`.
+- Work on a branch named for the page you're building, e.g. `feature/events-page` (a
+  non-page branch still uses `feature/<short-name>` or `chore/<short-name>`).
+- Before starting, pull the latest `main` into your branch.
+- Only change files for your own page, plus shared files when the team has agreed to it
+  (see Collaboration rules below for which shared files need extra care).
+- When a page is ready, push the branch and open a pull request into `main`. Someone other
+  than the author reviews it before it's merged — `main` requires an approval to merge (see
+  below for the one exception).
+- Never commit `.env` files, keys, or passwords.
+- Show the team lead what will be committed before every commit — when Claude is making the
+  change, this means showing the diff/`git status` and waiting for an explicit go-ahead
+  before running `git commit`, every time, not just the first time.
+
+`main` is protected on GitHub: merging requires at least one approving review, except for
+repo Admins (the team lead and one other designated person), who can merge without it.
+Everyone else needs a PR + review, no exceptions.
+
 ## Collaboration rules
 
-- Feature/chore branches (`feature/<short-name>`, `chore/<short-name>`), never commit
-  straight to `main`.
-- Small, focused commits, one purpose each. Don't commit `.env`, keys, or personal data.
+- Small, focused commits, one purpose each.
 - Touch only the files a task needs — don't reformat/rename/move files you weren't asked to.
 - Don't overwrite teammates' work; keep shared-file edits minimal and flag them first.
 - Don't change `frontend/types/` or the `frontend/api/` folder shape without flagging — the
