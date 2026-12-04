@@ -8,16 +8,28 @@ Read this before making changes.
 This repo is **frontend only**. A separate backend person and a separate UI/UX designer own
 their parts — don't do backend work, and don't redesign without checking with the designer.
 
-- `frontend/` — the Vite + React + TypeScript app (the public site + web app). All frontend
-  work happens here.
+- `frontend/` — the Next.js (App Router) + React + TypeScript app (the public site + web
+  app), deployed on Vercel. All frontend work happens here.
 - `backend/` — reserved for the backend team. No server, database, API route, auth logic,
   migration, or ORM code belongs in this repo yet.
 
+### Routes
+
+One route per planned page, under `frontend/app/`: Home (`/`), `/about`, `/team`,
+`/programs`, `/events`, `/opportunities`, `/resources`, `/updates` (Latest updates), `/join`
+(Join us), `/gallery`, `/sponsors`, `/contact-faq` (Contact and FAQ), `/login`, `/admin`.
+Only Home is built; the rest render the shared `PagePlaceholder` component until designed —
+don't invent content for a placeholder page, just wire up the route. The Header's nav still
+points at the Home-page anchors (`/#about`, `/#departments`, `/#teams`, `/#join`), not the
+new placeholder pages — see `frontend/docs/decisions.md` for why.
+
 ### Phases (build in order, don't start the next until the current one is done)
 
-1. **Phase 1 — public landing page.** Done. Matches `frontend/reference/` at 320–1280px.
+1. **Phase 1 — public landing page.** Done. Matches `frontend/reference/` at 320–1280px, on
+   the Home route.
 2. **Phase 2 — auth screens** (sign up, log in, forgot password: UI + client-side validation
-   only) then onboarding (department, level, interests). Not started.
+   only) then onboarding (department, level, interests). Not started — `/login` and `/admin`
+   are currently placeholders.
 3. **Phase 3 — personalised feed, opportunities board, events list with RSVP, member
    profile**, all on mock data. Not started.
 
@@ -27,14 +39,17 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
 ## No backend work (strict)
 
 - No server, database, API route, serverless function, auth logic, migration, ORM, or Docker
-  setup. No Supabase/Firebase/hosted backend. Don't install backend packages.
+  setup. No Supabase/Firebase/hosted backend. Don't install backend packages. This includes
+  Next.js's own server features that cross into backend territory — no Route Handlers
+  (`app/api/`), Server Actions that touch real data, or middleware doing auth/data work.
 - Forms validate client-side only and show success/error from mock data — never really submit.
-- The only data code allowed: types in `frontend/src/types/`, mock data in
-  `frontend/src/api/mock/`, thin functions in `frontend/src/api/` returning that mock data
+- The only data code allowed: types in `frontend/types/`, mock data in
+  `frontend/api/mock/`, thin functions in `frontend/api/` returning that mock data
   (e.g. `getOpportunities()`). Draft types: `Member`, `Opportunity`, `EventItem` (see
   `frontend/docs/decisions.md` for why these aren't scaffolded yet).
-- Mock mode is the default (`VITE_USE_MOCKS`). A single unused real-request helper may exist,
-  switched by `VITE_USE_MOCKS`/`VITE_API_BASE_URL`, but don't build it out or test it.
+- Mock mode is the default (`NEXT_PUBLIC_USE_MOCKS`). A single unused real-request helper may
+  exist, switched by `NEXT_PUBLIC_USE_MOCKS`/`NEXT_PUBLIC_API_BASE_URL`, but don't build it
+  out or test it. Next.js only exposes `NEXT_PUBLIC_`-prefixed vars to the browser.
 - Every screen needs loading, empty, and error (with retry) states.
 - Never write real keys/tokens/passwords anywhere — only variable names go in `.env.example`.
 
@@ -42,11 +57,14 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
 
 - `frontend/reference/` (index.html, styles.css, main.js, assets/) is the design source —
   **read only**. Fetched from the live Netlify template; see `frontend/docs/decisions.md`.
-- `frontend/src/styles/tokens.css` is owned by the UI/UX designer — don't edit values there
-  without checking with them first. Tailwind's theme reads from these tokens; never hardcode
-  colors/fonts/spacing in components.
-- `frontend/src/styles/effects.css` holds raw-CSS effects Tailwind utilities can't express
+- `frontend/styles/tokens.css` is owned by the UI/UX designer — don't edit values there
+  without checking with them first. Tailwind's theme (`frontend/app/globals.css`) reads from
+  these tokens; never hardcode colors/fonts/spacing in components.
+- `frontend/styles/effects.css` holds raw-CSS effects Tailwind utilities can't express
   (sticker filters, graph paper, ribbon, ruler, keyframes).
+- Fonts load via a plain `<link>` in `frontend/app/layout.tsx`'s `<head>` (Google Fonts) and
+  the `@font-face` rule in `effects.css` (Nightly) — deliberately not `next/font`, which would
+  rename the font-family and require editing `tokens.css`. Don't "fix" this without checking.
 
 ## Mobile parity rule (applies to everything)
 
@@ -58,19 +76,22 @@ Tap targets ≥44px, text ≥14px. Hover effects need a touch equivalent (`@medi
 
 ## Languages and tools (use exactly these)
 
-TypeScript strict mode, React 18+ (currently 19) function components in TSX, Tailwind CSS +
-raw CSS (`tokens.css`/`effects.css`) — no CSS-in-JS/jQuery/Bootstrap/component libraries, SVG
-for graphics, Pointer Events API for drag (no drag/animation library), Vite, React Router,
-ESLint + Prettier.
+TypeScript strict mode, Next.js (App Router) with React 19 function components in TSX,
+Tailwind CSS + raw CSS (`tokens.css`/`effects.css`) — no CSS-in-JS/jQuery/Bootstrap/component
+libraries, SVG for graphics, Pointer Events API for drag (no drag/animation library), ESLint +
+Prettier. Only mark a component `"use client"` when it actually uses hooks/refs/browser
+APIs (see `frontend/docs/decisions.md` for the current boundaries) — default to a plain
+Server Component otherwise.
 
 ## Collaboration rules
 
-- Feature branches (`feature/<short-name>`), never commit straight to `main`.
+- Feature/chore branches (`feature/<short-name>`, `chore/<short-name>`), never commit
+  straight to `main`.
 - Small, focused commits, one purpose each. Don't commit `.env`, keys, or personal data.
 - Touch only the files a task needs — don't reformat/rename/move files you weren't asked to.
 - Don't overwrite teammates' work; keep shared-file edits minimal and flag them first.
-- Don't change `frontend/src/types/` or the `frontend/src/api/` folder shape without flagging
-  — the backend person depends on them.
+- Don't change `frontend/types/` or the `frontend/api/` folder shape without flagging — the
+  backend person depends on them.
 - Update `.env.example` whenever a variable is added; log meaningful decisions in
   `frontend/docs/decisions.md` (2–3 lines, with the why).
 
