@@ -31,11 +31,18 @@ Vercel.
 320–1280px, with the sticker sheet, ribbon, and all sections from the brief, on the Home
 route (`/`). One route exists for every planned page (About, Team, Programs, Events,
 Opportunities, Resources, Latest updates, Join us, Gallery, Sponsors, Contact and FAQ, Login,
-Admin) — all placeholders except Home.
+Admin) — all placeholders except Home. See [`CLAUDE.md`](CLAUDE.md)'s page-ownership table
+for who's building what.
 
 **Phase 2 (auth/onboarding) and Phase 3 (feed/opportunities/events/profile)** have not been
 started.
 
-See [`frontend/docs/decisions.md`](frontend/docs/decisions.md) for assumptions and decisions
-made while building the frontend, and [`CLAUDE.md`](CLAUDE.md) for the full project brief and
-rules this repo is built under.
+## Docs
+
+- [`CLAUDE.md`](CLAUDE.md) — the full project brief, page list/ownership, and rules this
+  repo is built under (also [`frontend/CLAUDE.md`](frontend/CLAUDE.md) and
+  [`backend/CLAUDE.md`](backend/CLAUDE.md) for folder-specific rules).
+- [`docs/api-contract.md`](docs/api-contract.md) — the draft API contract between frontend
+  and backend (not agreed yet).
+- [`frontend/docs/decisions.md`](frontend/docs/decisions.md) — log of assumptions and
+  decisions made while building the frontend.

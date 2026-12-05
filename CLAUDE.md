@@ -1,27 +1,61 @@
 # CLAUDE.md
 
-Project brief and rules for working on the ELi (Engineering Ladies Initiative) website/app.
-Read this before making changes.
+Project brief and rules for working on the ELi (Engineering Ladies Initiative) website/app —
+a community platform for women in engineering at UNILAG (@eliunilag). Read this before making
+changes. If you're only working inside `frontend/` or `backend/`, that folder's own
+`CLAUDE.md` (`frontend/CLAUDE.md`, `backend/CLAUDE.md`) has the folder-specific rules; this
+file is still the source of truth for anything cross-cutting (git rules, overall scope).
 
 ## Role and scope
 
-This repo is **frontend only**. A separate backend person and a separate UI/UX designer own
-their parts — don't do backend work, and don't redesign without checking with the designer.
+This repo is **frontend only** today. A separate backend person and a separate UI/UX designer
+own their parts — don't do backend work, and don't redesign without checking with the
+designer.
 
 - `frontend/` — the Next.js (App Router) + React + TypeScript app (the public site + web
-  app), deployed on Vercel. All frontend work happens here.
+  app), deployed on Vercel. All frontend work happens here. See `frontend/CLAUDE.md`.
 - `backend/` — reserved for the backend team. No server, database, API route, auth logic,
-  migration, or ORM code belongs in this repo yet.
+  migration, or ORM code belongs in this repo yet. See `backend/CLAUDE.md`.
 
-### Routes
+## Setup
 
-One route per planned page, under `frontend/app/`: Home (`/`), `/about`, `/team`,
-`/programs`, `/events`, `/opportunities`, `/resources`, `/updates` (Latest updates), `/join`
-(Join us), `/gallery`, `/sponsors`, `/contact-faq` (Contact and FAQ), `/login`, `/admin`.
-Only Home is built; the rest render the shared `PagePlaceholder` component until designed —
-don't invent content for a placeholder page, just wire up the route. The Header's nav still
-points at the Home-page anchors (`/#about`, `/#departments`, `/#teams`, `/#join`), not the
-new placeholder pages — see `frontend/docs/decisions.md` for why.
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Other scripts (run from `frontend/`): `npm run build`,
+`npm run start` (serve a production build), `npm run lint`, `npm run typecheck`. There is no
+backend to run yet — see `backend/CLAUDE.md`.
+
+### Routes and page ownership
+
+One route per planned page, under `frontend/app/`. Only Home is built; the rest render the
+shared `PagePlaceholder` component until designed — don't invent content for a placeholder
+page, just wire up the route if it doesn't exist yet. The Header's nav still points at the
+Home-page anchors (`/#about`, `/#departments`, `/#teams`, `/#join`), not the new placeholder
+pages — see `frontend/docs/decisions.md` for why.
+
+Fill in the Owner column as pages are claimed (GitHub username or name); leave a row blank if
+unclaimed.
+
+| Page | Route | Status | Owner |
+| --- | --- | --- | --- |
+| Home | `/` | Built | — |
+| About | `/about` | Placeholder | |
+| Team | `/team` | Placeholder | |
+| Programs | `/programs` | Placeholder | |
+| Events | `/events` | Placeholder | |
+| Opportunities | `/opportunities` | Placeholder | |
+| Resources | `/resources` | Placeholder | |
+| Latest updates | `/updates` | Placeholder | |
+| Join us | `/join` | Placeholder | |
+| Gallery | `/gallery` | Placeholder | |
+| Sponsors | `/sponsors` | Placeholder | |
+| Contact and FAQ | `/contact-faq` | Placeholder | |
+| Login | `/login` | Placeholder (Phase 2) | |
+| Admin | `/admin` | Placeholder (Phase 2) | |
 
 ### Phases (build in order, don't start the next until the current one is done)
 
@@ -44,14 +78,21 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
   (`app/api/`), Server Actions that touch real data, or middleware doing auth/data work.
 - Forms validate client-side only and show success/error from mock data — never really submit.
 - The only data code allowed: types in `frontend/types/`, mock data in
-  `frontend/api/mock/`, thin functions in `frontend/api/` returning that mock data
-  (e.g. `getOpportunities()`). Draft types: `Member`, `Opportunity`, `EventItem` (see
-  `frontend/docs/decisions.md` for why these aren't scaffolded yet).
+  `frontend/api/mock/`, and **one** api client file, `frontend/api/client.ts`, that every
+  component goes through to read mock data (e.g. `getOpportunities()`) — no component calls
+  `fetch`, imports mock data directly, or adds a second entry point. None of these exist yet
+  (see `frontend/docs/decisions.md` for why); create them when a page actually needs data,
+  not speculatively. Draft types: `Member`, `Opportunity`, `EventItem`.
+- The real API shape is **not agreed yet** — see `docs/api-contract.md` (currently a draft
+  template). Until the team agrees it, `frontend/api/client.ts` only ever returns mock data,
+  regardless of env vars.
 - Mock mode is the default (`NEXT_PUBLIC_USE_MOCKS`). A single unused real-request helper may
   exist, switched by `NEXT_PUBLIC_USE_MOCKS`/`NEXT_PUBLIC_API_BASE_URL`, but don't build it
   out or test it. Next.js only exposes `NEXT_PUBLIC_`-prefixed vars to the browser.
 - Every screen needs loading, empty, and error (with retry) states.
 - Never write real keys/tokens/passwords anywhere — only variable names go in `.env.example`.
+  No API keys belong in frontend code at all (see Security below) — a real backend sits
+  between the browser and any key-requiring service.
 
 ## Design reference and tokens
 
@@ -65,6 +106,10 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
 - Fonts load via a plain `<link>` in `frontend/app/layout.tsx`'s `<head>` (Google Fonts) and
   the `@font-face` rule in `effects.css` (Nightly) — deliberately not `next/font`, which would
   rename the font-family and require editing `tokens.css`. Don't "fix" this without checking.
+- Respect `prefers-reduced-motion`: already handled globally in `effects.css` (disables all
+  animations/transitions and forces `scroll-behavior: auto` when set) — any new animation or
+  transition must keep working within that blanket rule, not bypass it with `!important` or
+  an inline style.
 
 ## Mobile parity rule (applies to everything)
 
@@ -82,6 +127,42 @@ libraries, SVG for graphics, Pointer Events API for drag (no drag/animation libr
 Prettier. Only mark a component `"use client"` when it actually uses hooks/refs/browser
 APIs (see `frontend/docs/decisions.md` for the current boundaries) — default to a plain
 Server Component otherwise.
+
+## Code conventions
+
+- **Pages** live at `frontend/app/<route>/page.tsx` (Next.js App Router convention) —
+  route folders are lowercase, hyphenated if multi-word (e.g. `contact-faq/`). A page should
+  stay thin: compose components, don't put large chunks of markup/logic directly in it.
+- **Components** live flat in `frontend/components/`, one component per file, filename
+  matching the exported component in PascalCase (`Hero.tsx` exports `Hero`). No subfolders
+  per component (no `Button/index.tsx`).
+- **Shared/primitive components** (reusable across any page): `Button.tsx`, `Section.tsx`,
+  `icons.tsx`, `PagePlaceholder.tsx`. Reuse these instead of writing a new button, section
+  wrapper, or icon — e.g. wrap every page section in `<Section id="..." ariaLabelledBy="...">`
+  rather than a bare `<section>`, and use `<Button variant="pink" | "paper" href="..." | onClick={...}>`
+  rather than a raw `<a>`/`<button>` for anything styled like a button.
+  - Section-specific composites (`PillarsSection.tsx`, `DepartmentsSection.tsx`,
+    `TeamsSection.tsx`, `JoinSection.tsx`) are one-per-page-section components that use the
+    shared primitives above — follow that pattern for a new page section rather than inlining
+    markup in the page file.
+- Only mark a file `"use client"` per the rule above; keep client components as small/low as
+  possible in the tree (wrap the interactive bit, not the whole page).
+- Match existing naming: types/interfaces PascalCase, functions/variables camelCase, CSS
+  classes follow the reference template's existing BEM-ish convention (`.btn--pink`,
+  `.section__head`) — don't introduce a different CSS naming style.
+
+## API rules
+
+- `docs/api-contract.md` is the draft contract for the real backend API — endpoint names and
+  request/response shapes, marked **"to be agreed by the team"**. It is not final; don't
+  build frontend code that assumes it is.
+- Until the team agrees the contract, the frontend only ever reads mock data, and only
+  through **one** file: `frontend/api/client.ts` (not created yet — create it when a page
+  first needs data, alongside `frontend/types/` and `frontend/api/mock/`). No other file
+  calls `fetch`, imports from `frontend/api/mock/` directly, or defines a second client.
+- When the contract is agreed, update `docs/api-contract.md` first (remove the "to be agreed"
+  marker, note it in `frontend/docs/decisions.md`), then wire `frontend/api/client.ts` to the
+  real endpoints behind `NEXT_PUBLIC_USE_MOCKS`.
 
 ## Git rules
 
@@ -113,8 +194,19 @@ Everyone else needs a PR + review, no exceptions.
 - Update `.env.example` whenever a variable is added; log meaningful decisions in
   `frontend/docs/decisions.md` (2–3 lines, with the why).
 
+## Security
+
+- Never commit `.env` files, real API keys, tokens, or passwords — only variable *names* go
+  in `.env.example`, and keep it up to date whenever a variable is added or removed.
+- No API keys in frontend code, ever — not even behind `NEXT_PUBLIC_*` (anything with that
+  prefix ships to the browser, visible to anyone). A key-requiring service is called from a
+  real backend once one exists, never directly from this app.
+- If you ever commit a secret by mistake, don't just delete it in a new commit — it's still
+  in history. Flag it to the team lead immediately so the key can be rotated.
+
 ## Definition of done (per feature)
 
 Builds, typechecks, and lints cleanly. Matches the reference at phone/tablet/desktop widths.
 Nothing on desktop is missing on mobile. Loading/empty/error states exist where data is
-involved. Uses tokens only. No backend code. No secrets committed.
+involved, through `frontend/api/client.ts` only. Uses tokens only. No backend code. No
+secrets committed. Decisions worth remembering are logged in `frontend/docs/decisions.md`.
