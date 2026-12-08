@@ -1,0 +1,437 @@
+/* Contact page only. Page-scoped tokens for colors/fonts this design needs that
+   aren't in the shared tokens.css — flagged to the team in the PR description.
+   Everything here is scoped under .contact-page so it can't leak into other pages. */
+
+.contact-page {
+  --cp-cream: #fff6f4;
+  --cp-grid-line: rgba(222, 48, 84, 0.08);
+  --cp-plum: #3b1f2b;
+  --cp-muted: #6b4a57;
+  --cp-raspberry: #c8284b;
+  --cp-blush: #ffe3e8;
+  --cp-blush-dark: #ffc9d4;
+  --cp-butter: #f2c14e;
+  --cp-butter-light: #ffe9a8;
+
+  font-family: var(--cp-font-body), var(--text);
+  color: var(--cp-plum);
+  background-color: var(--cp-cream);
+  background-image: linear-gradient(var(--cp-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cp-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.contact-page h1,
+.contact-page h2,
+.contact-page h3 {
+  font-family: var(--cp-font-heading), var(--display);
+}
+
+.contact-page .btn {
+  font-family: var(--cp-font-body), var(--text);
+}
+
+/* ---------- Hero (intro + form card) ---------- */
+.cp-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.cp-hero__intro {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cp-hero__intro h1 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.cp-highlight {
+  color: var(--cp-raspberry);
+  background: linear-gradient(transparent 62%, var(--cp-blush-dark) 62%);
+  padding: 0 6px;
+}
+
+.cp-hero__intro p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--cp-muted);
+  max-width: 460px;
+}
+
+/* ---------- Sticker row ---------- */
+.cp-sticker-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 0 10px;
+}
+.cp-sticker {
+  --cp-r: 0deg;
+  width: 72px;
+  height: 72px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper), 0 8px 18px rgba(59, 31, 43, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  rotate: var(--cp-r);
+  transition: rotate 0.2s, scale 0.2s;
+  animation: cp-bob 5s ease-in-out infinite;
+}
+.cp-sticker:nth-child(even) {
+  animation-delay: -2.5s;
+}
+.cp-sticker img {
+  width: 46px;
+  height: 46px;
+}
+.cp-sticker--spin img {
+  animation: cp-spin 16s linear infinite;
+}
+@media (hover: hover) {
+  .cp-sticker:hover {
+    rotate: 0deg;
+    scale: 1.1;
+  }
+}
+.cp-sticker:active {
+  rotate: 0deg;
+  scale: 1.1;
+}
+@keyframes cp-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes cp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Form card ---------- */
+.cp-card {
+  position: relative;
+  flex: 1 1 440px;
+  max-width: 540px;
+  min-width: 0;
+  background: var(--paper);
+  border: 2px solid var(--cp-plum);
+  border-radius: 28px;
+  padding: 36px 28px 28px;
+  box-shadow: 8px 8px 0 var(--cp-blush-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.cp-card__clip {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  margin-left: -44px;
+  width: 88px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--cp-plum);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cp-card__clip span {
+  width: 44px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--cp-blush-dark);
+}
+.cp-card__corner {
+  --cp-r: 14deg;
+  position: absolute;
+  top: -30px;
+  right: -12px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--paper), 0 6px 14px rgba(59, 31, 43, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  rotate: var(--cp-r);
+  transition: rotate 0.2s, scale 0.2s;
+  animation: cp-bob 5s ease-in-out infinite;
+}
+.cp-card__corner svg {
+  width: 32px;
+  height: 32px;
+}
+@media (hover: hover) {
+  .cp-card__corner:hover {
+    rotate: 0deg;
+    scale: 1.1;
+  }
+}
+.cp-card__corner:active {
+  rotate: 0deg;
+  scale: 1.1;
+}
+.cp-card h2 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.cp-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cp-chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(59, 31, 43, 0.3);
+  background: var(--paper);
+  color: var(--cp-plum);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cp-chip.is-active {
+  background: var(--cp-blush);
+  border-color: var(--cp-raspberry);
+}
+
+.cp-writing-to {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--cp-cream);
+  border: 1.5px dashed rgba(200, 40, 75, 0.5);
+}
+.cp-writing-to svg {
+  width: 22px;
+  height: 22px;
+  color: var(--cp-raspberry);
+  flex: none;
+}
+.cp-writing-to span {
+  font-size: 14px;
+  color: var(--cp-muted);
+}
+.cp-hint {
+  margin: -6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cp-muted);
+}
+
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cp-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cp-input,
+.cp-textarea {
+  width: 100%;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(59, 31, 43, 0.3);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--cp-plum);
+  background: var(--paper);
+}
+.cp-input {
+  min-height: 48px;
+}
+.cp-textarea {
+  min-height: 120px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.cp-btn-cog {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s;
+}
+.cp-btn-cog svg {
+  width: 22px;
+  height: 22px;
+  color: var(--cp-raspberry);
+}
+@media (hover: hover) {
+  .btn:hover .cp-btn-cog {
+    transform: rotate(90deg);
+  }
+}
+
+/* Centers each button's label+icon as one group, full width, 54px tall, with
+   the design's soft plum shadow instead of the shared .btn's default ink one.
+   Scoped to the two buttons in the card only. */
+.cp-card .btn {
+  width: 100%;
+  min-height: 54px;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(59, 31, 43, 0.35);
+}
+@media (hover: hover) {
+  .cp-card .btn:hover {
+    box-shadow: 0 5px 0 rgba(59, 31, 43, 0.35);
+  }
+}
+.cp-card .btn:active {
+  box-shadow: 0 1px 0 rgba(59, 31, 43, 0.35);
+}
+
+.cp-btn-group {
+  display: inline-flex;
+  align-items: center;
+}
+.cp-btn-group--email {
+  gap: 14px;
+}
+.cp-btn-group--whatsapp {
+  gap: 10px;
+}
+
+.cp-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--cp-muted);
+}
+.cp-divider::before,
+.cp-divider::after {
+  content: "";
+  flex: 1;
+  height: 0;
+  border-top: 1.5px dashed rgba(59, 31, 43, 0.25);
+}
+
+/* ---------- Other ways in ---------- */
+.cp-other-ways {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.cp-other-ways h2 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+}
+.cp-other-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+.cp-other-card {
+  flex: 1 1 280px;
+  min-width: 0;
+  background: var(--paper);
+  border: 2px solid var(--cp-plum);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  rotate: -1deg;
+}
+.cp-other-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cp-blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cp-other-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+.cp-other-card h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.cp-other-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cp-muted);
+}
+.cp-other-card__tag {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cp-blush);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cp-other-card--sticky {
+  position: relative;
+  background: var(--cp-butter-light);
+  border: none;
+  border-radius: 8px 8px 24px 8px;
+  rotate: 1deg;
+  box-shadow: 0 10px 18px rgba(59, 31, 43, 0.12);
+  padding-top: 30px;
+}
+.cp-other-card--sticky::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  margin-left: -38px;
+  width: 76px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.7);
+  rotate: -3deg;
+}
+.cp-other-card--sticky p {
+  color: var(--cp-plum);
+}
+
+.cp-other-card--dashed {
+  background: var(--cp-blush);
+  border: 2px dashed var(--cp-raspberry);
+  rotate: -0.5deg;
+}
+.cp-other-card--dashed .cp-other-card__icon {
+  background: var(--paper);
+}
