@@ -2,10 +2,8 @@
 // adding to this file.
 export const siteConfig = {
   contact: {
-    // TODO(team): replace with the real general inbox once confirmed.
-    generalEmail: "general@eli.example",
-    // TODO(team): replace with the real sponsorship inbox once confirmed.
-    sponsorshipEmail: "sponsorship@eli.example",
+    generalEmail: "eliunilag@gmail.com",
+    sponsorshipEmail: "sponsorship.eliunilag@gmail.com",
     // Same WhatsApp community link already used on the Home page (Hero.tsx, JoinSection.tsx).
     whatsappUrl: "https://chat.whatsapp.com/CxqAfQeJAL56uUae1wJ4FA",
   },
