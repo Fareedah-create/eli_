@@ -30,9 +30,9 @@ Vercel.
 **Phase 1 (public landing page) is built** — matched to the design reference, responsive at
 320–1280px, with the sticker sheet, ribbon, and all sections from the brief, on the Home
 route (`/`). One route exists for every planned page (About, Team, Programs, Events,
-Opportunities, Resources, Latest updates, Join us, Gallery, Sponsors, Contact and FAQ, Login,
-Admin) — all placeholders except Home. See [`CLAUDE.md`](CLAUDE.md)'s page-ownership table
-for who's building what.
+Opportunities, Resources, Latest updates, Join us, Gallery, Sponsors, Contact, Login,
+Admin). Home and Contact are built (this branch hasn't merged to `main` yet); the rest are
+placeholders. See [`CLAUDE.md`](CLAUDE.md)'s page-ownership table for who's building what.
 
 **Phase 2 (auth/onboarding) and Phase 3 (feed/opportunities/events/profile)** have not been
 started.

@@ -53,7 +53,7 @@ unclaimed.
 | Join us | `/join` | Placeholder | |
 | Gallery | `/gallery` | Placeholder | |
 | Sponsors | `/sponsors` | Placeholder | |
-| Contact and FAQ | `/contact-faq` | Placeholder | |
+| Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
 | Admin | `/admin` | Placeholder (Phase 2) | |
 
@@ -131,7 +131,7 @@ Server Component otherwise.
 ## Code conventions
 
 - **Pages** live at `frontend/app/<route>/page.tsx` (Next.js App Router convention) —
-  route folders are lowercase, hyphenated if multi-word (e.g. `contact-faq/`). A page should
+  route folders are lowercase, hyphenated if multi-word (e.g. `my-new-page/`). A page should
   stay thin: compose components, don't put large chunks of markup/logic directly in it.
 - **Components** live flat in `frontend/components/`, one component per file, filename
   matching the exported component in PascalCase (`Hero.tsx` exports `Hero`). No subfolders
