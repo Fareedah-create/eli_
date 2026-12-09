@@ -1,0 +1,515 @@
+/* About page only. Everything is scoped under .about-page so it can't leak into
+   other pages, and every colour/font comes from tokens.css. Shared pieces
+   (.section, .display, .chip, .tag, .pillars__list, .btn) come from effects.css. */
+
+/* Small label above section headings */
+.about-page .about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+}
+.about-page .about-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+/* ---------- Hero ---------- */
+.about-page .about-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 5vw, 72px);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.about-page .about-hero__title {
+  font-size: clamp(54px, 7vw, 96px);
+}
+.about-page .about-hero__highlight {
+  color: var(--pink);
+}
+
+/* Graph-paper board, matching the home page's sticker sheet */
+.about-page .about-hero__board {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+  border: var(--line);
+  border-radius: 36px;
+  box-shadow: var(--pop-lg);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: -2px -2px;
+}
+
+.about-page .about-hero__sticker {
+  position: absolute;
+  /* White sticker outline + hard shadow, same recipe as the home stickers */
+  filter: drop-shadow(2px 0 0 var(--paper)) drop-shadow(-2px 0 0 var(--paper))
+    drop-shadow(0 2px 0 var(--paper)) drop-shadow(0 -2px 0 var(--paper))
+    drop-shadow(3px 3px 0 var(--ink));
+  animation: stick 0.55s var(--spring) backwards;
+}
+.about-page .about-hero__sticker--gear {
+  width: 24%;
+  top: 8%;
+  left: 8%;
+  rotate: -12deg;
+}
+.about-page .about-hero__sticker--sparkle {
+  width: 16%;
+  top: 9%;
+  right: 12%;
+  rotate: 14deg;
+  animation-delay: 0.1s;
+}
+.about-page .about-hero__sticker--hardhat {
+  width: 30%;
+  bottom: 8%;
+  left: 10%;
+  rotate: 8deg;
+  animation-delay: 0.2s;
+}
+.about-page .about-hero__sticker--goggles {
+  width: 28%;
+  bottom: 12%;
+  right: 8%;
+  rotate: -10deg;
+  animation-delay: 0.3s;
+}
+
+.about-page .about-hero__words {
+  position: absolute;
+  inset: 32% 10% auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.about-page .about-hero__words .chip {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+.about-page .about-hero__words .chip:nth-child(odd) {
+  rotate: -4deg;
+}
+.about-page .about-hero__words .chip:nth-child(even) {
+  rotate: 3deg;
+}
+
+/* ---------- Who we are ---------- */
+.about-page .about-who {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+.about-page .about-who__card {
+  display: grid;
+  gap: 16px;
+  padding: clamp(24px, 4vw, 40px);
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 28px;
+  box-shadow: var(--pop);
+  font-size: 19px;
+}
+
+/* ---------- Vision ---------- */
+.about-page .about-vision__panel {
+  position: relative;
+  padding: clamp(36px, 6vw, 80px);
+  background: var(--purple);
+  color: var(--paper);
+  border: var(--line);
+  border-radius: 40px;
+  box-shadow: 12px 10px 0 var(--ink);
+}
+.about-page .about-vision__deco {
+  position: absolute;
+  width: 84px;
+  top: -38px;
+  right: 9%;
+  rotate: 12deg;
+  pointer-events: none;
+}
+.about-page .about-vision__label {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--line);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about-page .about-vision__text {
+  max-width: 18em;
+  font-size: clamp(34px, 4.6vw, 58px);
+}
+.about-page .about-vision__highlight {
+  padding: 0 0.2em;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 0.2em;
+}
+.about-page .about-vision__sub {
+  max-width: 36em;
+  margin-top: 28px;
+  font-size: 20px;
+}
+
+/* ---------- What we do ---------- */
+.about-page .about-what__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.about-page .about-what__card {
+  padding: 24px;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: var(--pop);
+  transition:
+    translate 0.2s var(--spring),
+    box-shadow 0.2s var(--spring);
+}
+@media (hover: hover) {
+  .about-page .about-what__card:hover {
+    translate: 0 -4px;
+    box-shadow: var(--pop-lg);
+  }
+}
+.about-page .about-what__card:active {
+  translate: 0 -2px;
+}
+.about-page .about-what__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  background: var(--c);
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: var(--pop-sm);
+}
+.about-page .about-what__icon img {
+  width: 60%;
+}
+.about-page .about-what__card h3 {
+  font: 700 22px/1.2 var(--text);
+}
+.about-page .about-what__card p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* ---------- Core values ---------- */
+.about-page .about-values {
+  text-align: center;
+}
+.about-page .about-values__head {
+  margin-inline: auto;
+}
+.about-page .about-values__list {
+  justify-content: center;
+  gap: 18px 16px;
+  max-width: 860px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+}
+.about-page .about-values__list .chip {
+  padding: 12px 24px;
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 34px);
+  transition: rotate 0.25s var(--spring);
+}
+.about-page .about-values__list .chip:nth-child(odd) {
+  rotate: -3deg;
+}
+.about-page .about-values__list .chip:nth-child(even) {
+  rotate: 2deg;
+}
+@media (hover: hover) {
+  .about-page .about-values__list .chip:hover {
+    rotate: 0deg;
+  }
+}
+.about-page .about-values__list .chip:active {
+  rotate: 0deg;
+}
+
+/* ---------- Key moments ---------- */
+.about-page .about-moment {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.about-page .about-moment--flip .about-moment__media {
+  order: 2;
+}
+.about-page .about-moment__media {
+  position: relative;
+}
+@media (min-width: 861px) {
+  .about-page .about-moment__media {
+    position: sticky;
+    top: 100px;
+  }
+}
+.about-page .about-moment__media .photo-placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  box-shadow: var(--pop);
+}
+.about-page .about-moment__badge {
+  position: absolute;
+  top: -20px;
+  left: -14px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: var(--line);
+  border-radius: 50%;
+  box-shadow: var(--pop-sm);
+  font: 700 26px/1 var(--display);
+  rotate: -8deg;
+}
+
+.about-page .about-moment__body {
+  display: grid;
+  gap: 18px;
+}
+.about-page .about-moment__title {
+  font: 700 clamp(28px, 3.4vw, 40px)/1.1 var(--text);
+}
+.about-page .about-moment__title span {
+  color: var(--pink);
+}
+.about-page .about-moment__quote {
+  padding-left: 16px;
+  border-left: 4px solid var(--pink);
+  font-weight: 700;
+}
+.about-page .about-moment__label {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ELD day flow: a small vertical timeline */
+.about-page .about-dayflow {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+  border-left: 3px dashed var(--ink);
+}
+.about-page .about-dayflow li {
+  position: relative;
+}
+.about-page .about-dayflow li::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.about-page .about-dayflow li:nth-child(2)::before {
+  background: var(--teal);
+}
+.about-page .about-dayflow li:nth-child(3)::before {
+  background: var(--pink);
+}
+.about-page .about-dayflow b {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about-page .about-dayflow p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+/* Highlighted number for the outreach */
+.about-page .about-stat {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 20px;
+  box-shadow: 4px 3px 0 var(--teal);
+  font-weight: 500;
+}
+.about-page .about-stat__number {
+  flex: none;
+  font: 700 clamp(48px, 6vw, 64px)/1 var(--display);
+  color: var(--teal);
+}
+
+.about-page .about-moments__more {
+  margin-top: clamp(48px, 6vw, 72px);
+  text-align: center;
+}
+
+/* ---------- Team ---------- */
+.about-page .about-team__execs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 24px;
+  margin-top: clamp(44px, 5vw, 64px);
+}
+.about-page .about-team__subtitle {
+  margin-top: clamp(48px, 6vw, 72px);
+  font: 700 28px/1.2 var(--text);
+}
+.about-page .about-team__teams {
+  margin-top: 24px;
+}
+
+.about-page .leadership-tag__person {
+  display: flex;
+  flex-direction: column;
+}
+.about-page .leadership-tag__person + .leadership-tag__person .tag__name {
+  padding-top: 4px;
+}
+.about-page .leadership-tag .tag__name {
+  font-size: 20px;
+}
+.about-page .leadership-tag .tag__job {
+  padding-bottom: 12px;
+}
+.about-page .leadership-tag--lg .tag__hello {
+  font-size: 16px;
+}
+.about-page .leadership-tag--lg .tag__name {
+  padding-block: 24px 28px;
+  font: 700 clamp(30px, 3vw, 38px)/1.1 var(--display);
+}
+
+/* ---------- Photo placeholder (shared component, styled here and in gallery.css) ---------- */
+.about-page .photo-placeholder {
+  --on: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--on);
+  border: var(--line);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--paper) 18%, transparent) 0 14px,
+      transparent 14px 28px
+    ),
+    var(--c);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.about-page .photo-placeholder svg {
+  width: 38px;
+  height: 38px;
+  fill: currentColor;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .about-page .about-what__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .about-page .about-hero,
+  .about-page .about-who,
+  .about-page .about-moment {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page .about-hero__board {
+    max-width: 400px;
+    margin-inline: auto;
+    border-radius: 28px;
+    box-shadow: 6px 5px 0 var(--ink);
+  }
+  .about-page .about-moment--flip .about-moment__media {
+    order: 0;
+  }
+  .about-page .about-team__execs {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-page .about-who__card,
+  .about-page .about-vision__sub {
+    font-size: 18px;
+  }
+  .about-page .about-what__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page .about-vision__panel {
+    border-radius: 28px;
+    box-shadow: 7px 6px 0 var(--ink);
+  }
+  .about-page .about-vision__deco {
+    width: 60px;
+    top: -28px;
+  }
+  .about-page .about-moment__badge {
+    left: -6px;
+    width: 54px;
+    height: 54px;
+    font-size: 22px;
+  }
+  .about-page .about-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  /* Team tags: one per row so long names never squeeze */
+  .about-page .about-team__teams {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

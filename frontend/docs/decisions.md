@@ -133,3 +133,27 @@
 - **Reduced motion was already handled** (`effects.css`, global `prefers-reduced-motion`
   block) from the original reference template — this pass only documented the existing rule
   in `CLAUDE.md`, nothing in the CSS changed.
+
+## About and Gallery pages
+
+- **Content source.** About copy (who we are, mission, vision, what we do, key moments, team
+  list) comes from the official write-up shared by the ELi team; core values come from the
+  brand guidelines. Nothing was invented. Where the write-up had two versions of the pad
+  outreach paragraph, the specific one (Sanitary Aid NG, Eletu Odibo Senior High School, 100
+  girls) is used — flagged in the PR for the team to confirm.
+- **Reuses the home page's visual language** (`Pillar`, `.chip`, `.tag`, `JoinSection`, the
+  sticker/graph-paper look) so the new pages don't feel like a separate site. Page-only
+  styles live in `styles/about.css` / `styles/gallery.css`, scoped under `.about-page` /
+  `.gallery-page`, tokens only — same pattern as `contact.css` / `events.css`.
+- **Gallery data is static editorial content in `lib/gallery.ts`, not API data**, so it
+  doesn't go through `api/client.ts` (same as the inline `TEAMS`/`SOCIALS` lists on Home).
+  All photos are placeholders until the team sources media together; adding one is a
+  one-line change there. If photos ever come from the backend, move it behind
+  `api/client.ts`. Empty state exists (a filter with no photos); loading/error states don't
+  apply to static content.
+- **Lightbox uses the native `<dialog>`** (`showModal()` gives focus trapping and Escape for
+  free). Open/close is driven by React state; Escape goes through `onCancel` so focus is
+  returned to the card that opened it. Swipe uses Pointer Events. Only `GalleryFeatured`,
+  `GalleryBrowser` and `GalleryLightbox` are client components.
+- **New shared component `PhotoPlaceholder`** — a labelled, colour-coded stand-in for a
+  missing photo, used by both pages.
