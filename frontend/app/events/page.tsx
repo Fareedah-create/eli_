@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import Section from "@/components/Section";
 import EventsHero from "@/components/EventsHero";
 import EventsCalendarSection from "@/components/EventsCalendarSection";
@@ -17,20 +16,6 @@ import "@/styles/events.css";
 // frontend/lib/events/ical.ts and frontend/docs/events-calendar.md.
 export const revalidate = 300;
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--ev-font-heading",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--ev-font-body",
-  display: "swap",
-});
-
 export const metadata: Metadata = { title: "Events — ELi" };
 
 export default async function EventsPage() {
@@ -42,7 +27,18 @@ export default async function EventsPage() {
     : undefined;
 
   return (
-    <div className={`events-page ${bricolage.variable} ${dmSans.variable}`}>
+    <div className="events-page">
+      {/* This page's own font pair (Bricolage Grotesque / DM Sans), distinct from
+          the site's shared Nightly/Space Grotesk — loaded the same way the root
+          layout loads its fonts (a plain <link>, not next/font). The root layout
+          already preconnects to fonts.googleapis.com/fonts.gstatic.com. */}
+      {/* eslint-disable-next-line @next/next/no-page-custom-font -- intentional:
+          this font pair is scoped to this one page, not shared site-wide, so it
+          belongs here rather than in a layout. */}
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
       <Section id="events-hero" ariaLabelledBy="events-hero-heading">
         {process.env.NODE_ENV !== "production" && usedFallback && (
           <p className="ev-dev-notice">
