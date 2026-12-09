@@ -1,8 +1,6 @@
 import Hero from "@/components/Hero";
 import Ribbon from "@/components/Ribbon";
-import PillarsSection from "@/components/PillarsSection";
-import DepartmentsSection from "@/components/DepartmentsSection";
-import TeamsSection from "@/components/TeamsSection";
+import HomeHubSection from "@/components/HomeHubSection";
 import JoinSection from "@/components/JoinSection";
 
 export default function HomePage() {
@@ -10,9 +8,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Ribbon />
-      <PillarsSection />
-      <DepartmentsSection />
-      <TeamsSection />
+      <HomeHubSection />
       <JoinSection />
     </>
   );

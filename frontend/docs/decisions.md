@@ -1,5 +1,11 @@
 # Decisions log
 
+- **Homepage shifted to a content hub.** The home route now keeps the introduction and join
+  call to action, with direct links to programmes, events, opportunities, resources and team
+  pages. Detailed destination content stays with the page owners; no event or opportunity
+  listings are invented for the homepage. The shared header links to the four primary routes,
+  the mobile menu includes the full public route set, and the footer adds the rest plus socials.
+
 - **Reference folder was missing.** The brief pointed at `reference/` in the repo, but the
   working directory was empty. Fetched the live template's actual source (`index.html`,
   `styles.css`, `main.js`, all 18 SVGs, `Nightydemo.otf`) from

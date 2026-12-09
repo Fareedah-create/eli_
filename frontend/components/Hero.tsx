@@ -1,6 +1,5 @@
 import Button from "./Button";
 import StickerSheet from "./StickerSheet";
-import { WhatsAppIcon } from "./icons";
 
 export default function Hero() {
   return (
@@ -28,24 +27,11 @@ export default function Hero() {
             of it.
           </p>
           <div className="hero__actions">
-            <Button
-              variant="pink"
-              size="lg"
-              href="https://chat.whatsapp.com/CxqAfQeJAL56uUae1wJ4FA"
-              target="_blank"
-              rel="noopener"
-              icon={<WhatsAppIcon />}
-            >
-              Join the WhatsApp community
+            <Button variant="pink" size="lg" href="/programs">
+              Explore programmes
             </Button>
-            <Button
-              variant="paper"
-              size="lg"
-              href="https://www.instagram.com/eliunilag"
-              target="_blank"
-              rel="noopener"
-            >
-              Follow @eliunilag
+            <Button variant="paper" size="lg" href="/opportunities">
+              Find opportunities
             </Button>
           </div>
         </div>
