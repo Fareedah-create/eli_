@@ -9,9 +9,14 @@ type MobileMenuProps = {
 };
 
 const NAV_LINKS = [
-  { href: "/#about", label: "What we do" },
-  { href: "/#departments", label: "Departments" },
-  { href: "/#teams", label: "Teams" },
+  { href: "/about", label: "About" },
+  { href: "/programs", label: "Programmes" },
+  { href: "/events", label: "Events" },
+  { href: "/opportunities", label: "Opportunities" },
+  { href: "/resources", label: "Resources" },
+  { href: "/team", label: "Our community" },
+  { href: "/updates", label: "Latest updates" },
+  { href: "/contact-faq", label: "Contact" },
 ];
 
 const MobileMenu = forwardRef<HTMLDivElement, MobileMenuProps>(function MobileMenu(

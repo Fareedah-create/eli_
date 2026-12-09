@@ -49,9 +49,10 @@ export default function Header() {
         />
       </Link>
       <nav className="nav__links" aria-label="Main">
-        <Link href="/#about">What we do</Link>
-        <Link href="/#departments">Departments</Link>
-        <Link href="/#teams">Teams</Link>
+        <Link href="/about">About</Link>
+        <Link href="/programs">Programmes</Link>
+        <Link href="/events">Events</Link>
+        <Link href="/opportunities">Opportunities</Link>
       </nav>
       <div className="nav__actions">
         <Button variant="pink" className="nav__cta" href="/#join">
