@@ -44,7 +44,7 @@ unclaimed.
 | Page | Route | Status | Owner |
 | --- | --- | --- | --- |
 | Home | `/` | Built | — |
-| About | `/about` | Placeholder | |
+| About | `/about` | Built | Tiara |
 | Team | `/team` | Placeholder | |
 | Programs | `/programs` | Placeholder | |
 | Events | `/events` | Built | — |
@@ -52,7 +52,7 @@ unclaimed.
 | Resources | `/resources` | Placeholder | |
 | Latest updates | `/updates` | Placeholder | |
 | Join us | `/join` | Placeholder | |
-| Gallery | `/gallery` | Placeholder | |
+| Gallery | `/gallery` | Built (photos pending) | Tiara |
 | Sponsors | `/sponsors` | Placeholder | |
 | Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
