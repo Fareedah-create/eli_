@@ -133,3 +133,98 @@
 - **Reduced motion was already handled** (`effects.css`, global `prefers-reduced-motion`
   block) from the original reference template — this pass only documented the existing rule
   in `CLAUDE.md`, nothing in the CSS changed.
+
+## Contact page (`feature/contact-page`)
+
+- **Built at the existing `/contact-faq` route**, not a new `/contact` route — that's the
+  page already in the plan (CLAUDE.md's page table lists "Contact and FAQ" as one page).
+  This build only covers the Contact design given; no FAQ content exists yet. Someone adding
+  FAQ later can extend this same page, or the team can decide to split the route — flagging
+  this rather than deciding it myself.
+- **New shared `frontend/config/siteConfig.ts`**, holding `contact.generalEmail`,
+  `contact.sponsorshipEmail` (both placeholder addresses on the `.example` TLD — reserved by
+  RFC 2606, guaranteed not to resolve to a real domain, so obviously placeholder, but still a
+  syntactically valid address so the `mailto:` link works end to end today) and
+  `contact.whatsappUrl` (reused the real link already hardcoded in `Hero.tsx`/`JoinSection.tsx`
+  — did not touch those files, so the link now lives in three places; worth a follow-up to
+  point them at `siteConfig` too, out of scope for this page).
+- **Page-level CSS variables, not shared tokens** (`frontend/styles/contact.css`, scoped
+  under `.contact-page`): cream background, plum ink, muted text, raspberry accent, blush,
+  butter yellow. None of these match `tokens.css` exactly — closest was `--pink: #de3054`
+  vs. the design's decoration accent `#DE3054` (identical, but the design's *button* accent
+  `#C8284B` is a separate, darker raspberry, so neither reuses the shared token to avoid
+  mixing two different pinks under one name). Flagged for the team/designer to decide whether
+  any of these join `tokens.css`.
+- **Own font pair via `next/font/google`** (Bricolage Grotesque / DM Sans), scoped to this
+  page only, distinct from the site's shared Nightly/Space Grotesk — doesn't touch the root
+  layout's font setup or `tokens.css`'s `--display`/`--text`.
+- **Sticker row reuses existing site assets** (`hardhat.svg`, `gear-pink.svg`,
+  `sparkle-fat.svg`, `wrench.svg`, `goggles.svg` from `public/assets/img/`) instead of
+  inlining the reference design's own hand-drawn SVG paths — keeps this page visually
+  consistent with the rest of the real site rather than copying the mockup's placeholder
+  icon style verbatim.
+- **`HeartIcon` and `CogDotIcon` added to the shared `icons.tsx`**, following the existing
+  pattern there (`WhatsAppIcon`, `MenuIcon`) — small, generically reusable, not Contact-only.
+- **No "sent" confirmation state** — the brief explicitly said not to fake one (no backend
+  yet). "Write the email" is a real `mailto:` link with subject/body prefilled from the
+  selected topic, name, and message; "Writing to" shows the actual (placeholder) address.
+- **Contrast checked**: muted text `#6B4A57` on cream `#FFF6F4` ≈ 7.2:1; white button text on
+  the raspberry button `#C8284B` ≈ 5.4:1. Both clear 4.5:1.
+
+### Follow-up: pill removed, corner sticker fixed, icon colors corrected
+
+- **"Contact ELi" pill removed** from `ContactIntro.tsx` per request — `<h1>` is now the
+  first element in the left column. `.cp-pill` CSS removed (now unused); `CogDotIcon` import
+  dropped from `ContactIntro.tsx` (still used in `ContactFormCard.tsx`'s button).
+- **Corner heart sticker rebuilt** to match spec exactly: 58×58px circle, 3px white ring,
+  `0 6px 14px rgba(59,31,43,.16)` shadow, 14° tilt, same `cp-bob` animation and
+  hover/`:active`-straighten-and-scale behavior as the five hero stickers (reduced-motion
+  already covered by the existing global rule).
+- **`HeartIcon` extended with optional `fill`/`stroke`/`strokeWidth` props** (default
+  unchanged: `fill="currentColor"`, no stroke) so it can render both the plain-fill version
+  and the filled+outlined sticker version without duplicating markup.
+- **Two more fill/stroke mismatches found and fixed while comparing against the design
+  file**: the "Sponsors and partners" heart icon and the "Not sure where to start?" sparkle
+  icon were rendering as a flat raspberry fill with no outline; the design file has both
+  filled (`#DE3054` heart / `#F2C14E` sparkle) with a 3px `#3B1F2B` stroke, same treatment as
+  the corner sticker. Fixed both; removed the now-unused `color: var(--cp-raspberry)` rule
+  on `.cp-other-card__icon svg` since both icons now set their own fill/stroke explicitly.
+- **Still differs from the design file, not fixed (flagging, not changing without
+  confirmation)**: the "Sponsors and partners" icon's circular badge background is `#FFD1DA`
+  in the design file; this build uses the page's `--cp-blush` (`#FFE3E8`) — a barely-visible
+  but real difference. Left as-is rather than adding a third one-off badge-background
+  variable for a single, very minor shade difference.
+
+### Follow-up: button centering and shadow color
+
+- **Label+icon now wrapped as one `.cp-btn-group` span** per button (14px gap for "Write
+  the email", 10px for "Join the WhatsApp community") instead of being two separate flex
+  children of the shared `.btn` — lets `.cp-card .btn { justify-content: center }` center the
+  pair as a unit without touching the shared `Button` component or its default gap.
+- **`.cp-card .btn` now sets `width: 100%`, `min-height: 54px`, and the design's plum
+  shadow** (`0 4px 0 rgba(59,31,43,.35)`, recolored on hover/active too), scoped to just
+  these two card buttons — doesn't touch the shared `.btn`'s default ink-colored shadow used
+  everywhere else on the site.
+- **Input/textarea borders already matched** the design's `rgba(59,31,43,.3)` from the
+  original build — no change needed there.
+
+### Follow-up: review feedback on PR #1
+
+- **Renamed the page from "Contact and FAQ" to just "Contact"**, route from `/contact-faq`
+  to `/contact` (folder renamed, `frontend/app/contact/page.tsx`). A reviewer pointed out the
+  page is called Contact & FAQ but only covers Contact, with no FAQ content — the team lead's
+  call was to drop "FAQ" from the name rather than add placeholder FAQ content. Updated the
+  page table in `CLAUDE.md` and the route list in `README.md` to match.
+- **Switched this page's fonts from `next/font/google` to a plain `<link>` tag**, matching
+  how the root layout loads its own fonts — a reviewer flagged that using `next/font` here
+  conflicted with `CLAUDE.md`'s stated rule ("fonts load via a plain `<link>`... deliberately
+  not `next/font`"). The original reasoning was that the rule only meant the site's shared
+  Nightly/Space Grotesk fonts, not every page's fonts — but the rule as written doesn't say
+  that, so rather than relitigate it, switched to match it exactly. Same visual result
+  (Bricolage Grotesque / DM Sans, same weights); `contact.css` now references the literal
+  font-family names instead of `next/font`'s generated CSS variables, and the `--cp-font-*`
+  variables are gone. The Events page copied this same pattern and needs the same fix.
+- **Replaced the placeholder contact emails with the real ones**: `generalEmail` is now
+  `eliunilag@gmail.com`, `sponsorshipEmail` is `sponsorship.eliunilag@gmail.com` (both in
+  `frontend/config/siteConfig.ts`). These need to be copied over to the Events branch too,
+  since it was built on top of this one.

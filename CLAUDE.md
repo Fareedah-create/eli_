@@ -34,8 +34,9 @@ backend to run yet — see `backend/CLAUDE.md`.
 One route per planned page, under `frontend/app/`. Only Home is built; the rest render the
 shared `PagePlaceholder` component until designed — don't invent content for a placeholder
 page, just wire up the route if it doesn't exist yet. The Header's nav still points at the
-Home-page anchors (`/#about`, `/#departments`, `/#teams`, `/#join`), not the new placeholder
-pages — see `frontend/docs/decisions.md` for why.
+core destination routes; the Join button links to the Home-page `/#join` section. Most
+destination routes are placeholders until their page owners finish them — see
+`frontend/docs/decisions.md` for the navigation decision.
 
 Fill in the Owner column as pages are claimed (GitHub username or name); leave a row blank if
 unclaimed.
@@ -53,14 +54,14 @@ unclaimed.
 | Join us | `/join` | Placeholder | |
 | Gallery | `/gallery` | Placeholder | |
 | Sponsors | `/sponsors` | Placeholder | |
-| Contact and FAQ | `/contact-faq` | Placeholder | |
+| Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
 | Admin | `/admin` | Placeholder (Phase 2) | |
 
 ### Phases (build in order, don't start the next until the current one is done)
 
-1. **Phase 1 — public landing page.** Done. Matches `frontend/reference/` at 320–1280px, on
-   the Home route.
+1. **Phase 1 — public landing page.** Built on the Home route, adapted into a concise hub
+   with direct links to the planned destination pages.
 2. **Phase 2 — auth screens** (sign up, log in, forgot password: UI + client-side validation
    only) then onboarding (department, level, interests). Not started — `/login` and `/admin`
    are currently placeholders.
@@ -131,7 +132,7 @@ Server Component otherwise.
 ## Code conventions
 
 - **Pages** live at `frontend/app/<route>/page.tsx` (Next.js App Router convention) —
-  route folders are lowercase, hyphenated if multi-word (e.g. `contact-faq/`). A page should
+  route folders are lowercase, hyphenated if multi-word (e.g. `my-new-page/`). A page should
   stay thin: compose components, don't put large chunks of markup/logic directly in it.
 - **Components** live flat in `frontend/components/`, one component per file, filename
   matching the exported component in PascalCase (`Hero.tsx` exports `Hero`). No subfolders
