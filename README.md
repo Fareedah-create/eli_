@@ -27,12 +27,12 @@ Vercel.
 
 ## Status
 
-**Phase 1 (public landing page) is built** — matched to the design reference, responsive at
-320–1280px, with the sticker sheet, ribbon, and all sections from the brief, on the Home
-route (`/`). One route exists for every planned page (About, Team, Programs, Events,
-Opportunities, Resources, Latest updates, Join us, Gallery, Sponsors, Contact and FAQ, Login,
-Admin) — all placeholders except Home. See [`CLAUDE.md`](CLAUDE.md)'s page-ownership table
-for who's building what.
+**Phase 1 (public landing page) is built** — based on the design reference and responsive at
+320–1280px. The Home route (`/`) introduces ELi and links visitors to programmes, events,
+opportunities and other destinations. One route exists for every planned page (About, Team,
+Programs, Events, Opportunities, Resources, Latest updates, Join us, Gallery, Sponsors,
+Contact and FAQ, Login, Admin) — all placeholders except Home. See [`CLAUDE.md`](CLAUDE.md)'s
+page-ownership table for who's building what.
 
 **Phase 2 (auth/onboarding) and Phase 3 (feed/opportunities/events/profile)** have not been
 started.

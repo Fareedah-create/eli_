@@ -1,0 +1,278 @@
+<div id="eli-homepage-compare">
+  <style>
+    #eli-homepage-compare {
+      --eli-pink: #de3054;
+      --eli-purple: #7340ea;
+      --eli-teal: #238f86;
+      --eli-yellow: #f1f333;
+      --eli-ink: #242423;
+      --eli-paper: light-dark(#ffffff, #20201f);
+      --eli-blush: light-dark(#fff3f6, #34252a);
+      --eli-muted: light-dark(#69615f, #c7bcba);
+      --eli-line: light-dark(#242423, #e9dfdc);
+      color: light-dark(#242423, #f7efec);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      width: 100%;
+    }
+    #eli-homepage-compare * { box-sizing: border-box; }
+    #eli-homepage-compare .compare-title {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0 0 18px;
+      line-height: 1.2;
+    }
+    #eli-homepage-compare .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+    #eli-homepage-compare .compare-col { min-width: 0; }
+    #eli-homepage-compare .compare-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 9px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    #eli-homepage-compare .compare-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--eli-muted);
+    }
+    #eli-homepage-compare .after .compare-label::before { background: var(--eli-pink); }
+    #eli-homepage-compare .site {
+      overflow: hidden;
+      background: var(--eli-paper);
+      color: inherit;
+      border: 1px solid var(--eli-line);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--eli-ink) 75%, transparent);
+    }
+    #eli-homepage-compare .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid color-mix(in srgb, var(--eli-line) 20%, transparent);
+      font-size: 9px;
+      font-weight: 500;
+    }
+    #eli-homepage-compare .brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    #eli-homepage-compare .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      color: white;
+      background: var(--eli-pink);
+      font-weight: 700;
+    }
+    #eli-homepage-compare .nav-links { display: flex; gap: 12px; color: var(--eli-muted); }
+    #eli-homepage-compare .nav-cta {
+      white-space: nowrap;
+      padding: 6px 8px;
+      color: white;
+      background: var(--eli-pink);
+      font-size: 8px;
+    }
+    #eli-homepage-compare .hero {
+      position: relative;
+      min-height: 202px;
+      padding: 25px 20px 18px;
+      background-color: var(--eli-blush);
+      background-image: radial-gradient(color-mix(in srgb, var(--eli-purple) 18%, transparent) 0.8px, transparent 0.8px);
+      background-size: 10px 10px;
+    }
+    #eli-homepage-compare .eyebrow {
+      margin: 0 0 9px;
+      color: var(--eli-pink);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    #eli-homepage-compare h3 {
+      max-width: 265px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+    #eli-homepage-compare .lede {
+      max-width: 275px;
+      margin: 10px 0 12px;
+      color: var(--eli-muted);
+      font-size: 9px;
+      line-height: 1.55;
+    }
+    #eli-homepage-compare .actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    #eli-homepage-compare .action {
+      padding: 7px 9px;
+      background: var(--eli-pink);
+      color: white;
+      font-size: 8px;
+      font-weight: 500;
+    }
+    #eli-homepage-compare .action.light {
+      border: 1px solid var(--eli-line);
+      background: var(--eli-paper);
+      color: inherit;
+    }
+    #eli-homepage-compare .sticker {
+      position: absolute;
+      top: 43px;
+      right: 17px;
+      display: grid;
+      place-items: center;
+      width: 63px;
+      height: 63px;
+      transform: rotate(9deg);
+      border: 2px solid var(--eli-ink);
+      border-radius: 50%;
+      background: var(--eli-yellow);
+      color: var(--eli-ink);
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-align: center;
+    }
+    #eli-homepage-compare .section {
+      padding: 15px 16px;
+      border-top: 1px solid color-mix(in srgb, var(--eli-line) 20%, transparent);
+    }
+    #eli-homepage-compare .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    #eli-homepage-compare .section-heading strong {
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+    #eli-homepage-compare .section-heading span,
+    #eli-homepage-compare .tiny { color: var(--eli-muted); font-size: 8px; }
+    #eli-homepage-compare .old-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    #eli-homepage-compare .pillar {
+      min-height: 45px;
+      padding: 8px;
+      background: color-mix(in srgb, var(--eli-purple) 10%, var(--eli-paper));
+      font-size: 8px;
+      font-weight: 500;
+    }
+    #eli-homepage-compare .pillar:nth-child(2) { background: color-mix(in srgb, var(--eli-teal) 12%, var(--eli-paper)); }
+    #eli-homepage-compare .pillar:nth-child(3) { background: color-mix(in srgb, var(--eli-pink) 10%, var(--eli-paper)); }
+    #eli-homepage-compare .old-rest {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 11px 16px 15px;
+      background: color-mix(in srgb, var(--eli-yellow) 18%, var(--eli-paper));
+      font-size: 8px;
+      font-weight: 500;
+    }
+    #eli-homepage-compare .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    #eli-homepage-compare .preview {
+      min-height: 67px;
+      padding: 9px;
+      background: color-mix(in srgb, var(--eli-purple) 8%, var(--eli-paper));
+    }
+    #eli-homepage-compare .preview:nth-child(2) { background: color-mix(in srgb, var(--eli-yellow) 20%, var(--eli-paper)); }
+    #eli-homepage-compare .preview:nth-child(3) { background: color-mix(in srgb, var(--eli-teal) 11%, var(--eli-paper)); }
+    #eli-homepage-compare .preview:nth-child(4) { background: color-mix(in srgb, var(--eli-pink) 9%, var(--eli-paper)); }
+    #eli-homepage-compare .preview b { display: block; margin-bottom: 5px; font-size: 9px; }
+    #eli-homepage-compare .preview span { display: block; color: var(--eli-muted); font-size: 7px; line-height: 1.4; }
+    #eli-homepage-compare .view-link { display: block; margin-top: 7px; color: var(--eli-pink); font-size: 8px; font-weight: 700; }
+    #eli-homepage-compare .footnote { margin: 9px 0 0; color: var(--eli-muted); font-size: 10px; line-height: 1.45; }
+    @media (max-width: 660px) {
+      #eli-homepage-compare .compare-grid { grid-template-columns: 1fr; gap: 22px; }
+      #eli-homepage-compare h3 { font-size: 29px; }
+      #eli-homepage-compare .hero { min-height: 198px; }
+    }
+    @media (max-width: 380px) {
+      #eli-homepage-compare .nav-links { gap: 6px; font-size: 7px; }
+      #eli-homepage-compare .nav-cta { padding: 5px 6px; }
+      #eli-homepage-compare .sticker { width: 51px; height: 51px; right: 10px; }
+      #eli-homepage-compare .hero { padding-left: 14px; }
+    }
+  </style>
+  <h2 class="compare-title">Homepage: current structure and a hub-style direction</h2>
+  <div class="compare-grid" role="group" aria-label="Side-by-side comparison of the current and proposed ELi homepage">
+    <section class="compare-col" aria-label="Current homepage">
+      <p class="compare-label">Current · anchor-led landing page</p>
+      <div class="site">
+        <div class="site-nav">
+          <div class="brand"><span class="brand-mark">ELi</span><span>ENGINEERING LADIES INITIATIVE</span></div>
+          <div class="nav-links"><span>What we do</span><span>Departments</span><span>Teams</span></div>
+          <span class="nav-cta">Join us</span>
+        </div>
+        <div class="hero">
+          <p class="eyebrow">Engineering Ladies Initiative · UNILAG</p>
+          <h3>For the girls,<br>by the girls,<br>with the girls</h3>
+          <p class="lede">A community of ambitious women in engineering. Connect, grow, create and make things happen.</p>
+          <div class="actions"><span class="action">Join WhatsApp</span><span class="action light">Follow @eliunilag</span></div>
+          <span class="sticker">MAKE<br>THINGS<br>HAPPEN</span>
+        </div>
+        <div class="section">
+          <div class="section-heading"><strong>What we believe</strong><span>About ELi</span></div>
+          <div class="old-pillars"><div class="pillar">Connect</div><div class="pillar">Grow</div><div class="pillar">Create</div></div>
+        </div>
+        <div class="section">
+          <div class="section-heading"><strong>Our departments</strong><span>Discover the teams</span></div>
+          <div class="old-pillars"><div class="pillar">Engineering</div><div class="pillar">Community</div><div class="pillar">Operations</div></div>
+        </div>
+        <div class="old-rest"><span>Meet the teams ↓</span><span>Join the community ↓</span></div>
+      </div>
+      <p class="footnote">Strong introduction and visual identity; most navigation stays within homepage sections.</p>
+    </section>
+    <section class="compare-col after" aria-label="Proposed hub-style homepage">
+      <p class="compare-label">Proposed · clear routes into the hub</p>
+      <div class="site">
+        <div class="site-nav">
+          <div class="brand"><span class="brand-mark">ELi</span><span>ENGINEERING LADIES INITIATIVE</span></div>
+          <div class="nav-links"><span>About</span><span>Programmes</span><span>Events</span><span>More⌄</span></div>
+          <span class="nav-cta">Join ELi</span>
+        </div>
+        <div class="hero">
+          <p class="eyebrow">A community for women in engineering</p>
+          <h3>Find your people.<br>Build what’s next.</h3>
+          <p class="lede">Explore programmes, find opportunities and see what’s happening across the ELi community.</p>
+          <div class="actions"><span class="action">Explore programmes ↗</span><span class="action light">Find opportunities ↗</span></div>
+          <span class="sticker">GROW<br>TOGETHER</span>
+        </div>
+        <div class="section">
+          <div class="section-heading"><strong>Start exploring</strong><span>Useful links, at a glance</span></div>
+          <div class="preview-grid">
+            <div class="preview"><b>Upcoming event</b><span>Next gathering, workshop or talk</span><span class="view-link">See all events →</span></div>
+            <div class="preview"><b>Featured opportunity</b><span>Scholarships, internships and more</span><span class="view-link">Browse opportunities →</span></div>
+            <div class="preview"><b>Latest from ELi</b><span>News and community announcements</span><span class="view-link">Read updates →</span></div>
+            <div class="preview"><b>Our programmes</b><span>Workshops, outreach and initiatives</span><span class="view-link">Explore programmes →</span></div>
+          </div>
+        </div>
+        <div class="old-rest"><span>About · Our community</span><span>Contact · Socials · Newsletter</span></div>
+      </div>
+      <p class="footnote">The same warm identity, with concise previews that send people to dedicated pages.</p>
+    </section>
+  </div>
+</div>
