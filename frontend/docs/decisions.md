@@ -228,3 +228,89 @@
   `eliunilag@gmail.com`, `sponsorshipEmail` is `sponsorship.eliunilag@gmail.com` (both in
   `frontend/config/siteConfig.ts`). These need to be copied over to the Events branch too,
   since it was built on top of this one.
+
+## Events page (`feature/events-page`, branched from `feature/contact-page`)
+
+- **Built on top of the unmerged Contact branch**, per the team lead's instruction, since
+  Contact's PR (#1) wasn't merged yet and Events reuses its fonts/color pattern. The Events
+  PR targets `feature/contact-page` as its base, not `main`, until Contact merges.
+- **Reused Contact's exact color values** (plum `#3B1F2B`, muted `#6B4A57`, raspberry
+  `#C8284B`, blush `#FFE3E8`/`#FFC9D4`, butter `#F2C14E`/`#FFE9A8`) as a new, separately-scoped
+  set of page-level variables under `.events-page` (`frontend/styles/events.css`) — same
+  values, not the same CSS variables, since each page scopes its own. Added one new color,
+  lilac `#B9A6E8`, for the Hangout category (not previously needed by Contact). Same
+  `next/font/google` pair (Bricolage Grotesque / DM Sans) as Contact, with Events' own
+  `--ev-font-heading`/`--ev-font-body` variable names. Worth the team/designer now deciding
+  whether this palette (used by two pages) should move into the shared `tokens.css`.
+- **`node-ical` chosen for reading the calendar feed** — the most widely-used Node library for
+  exactly this (a public `.ics` feed, which is what a published Google Calendar is), ships its
+  own TypeScript types, and has built-in recurrence expansion (`expandRecurringEvent`) via a
+  bundled dependency, so basic `RRULE` support came essentially for free.
+- **Calendar-day matching done in Africa/Lagos, not server/browser-local time.** Every event's
+  start/end is converted to a Lagos calendar date (`frontend/lib/events/calendar.ts`,
+  `lagosDateKeyFromInstant`) before deciding which grid day(s) it belongs to — this matters
+  because the server's own timezone has nothing to do with Lagos, and getting this wrong
+  would put events on the wrong day for some fraction of users/builds. All-day events use
+  iCal's exclusive end-date convention (last included day = end minus one); multi-day timed
+  events are treated as inclusive of both their start and end day.
+- **Recurring events are expanded within a fixed window** (90 days back, 365 days forward)
+  using `node-ical`'s `expandRecurringEvent`; a single recurring event that fails to expand is
+  skipped (logged in dev only) rather than crashing the whole feed. `EXDATE`/override edge
+  cases aren't specially tested — wasn't asked for, and the team's calendar is expected to be
+  mostly one-off events; flagging as a known simplification, not a guarantee.
+- **Category comes from a `[Workshop]`/`[Talk]`/`[Hangout]` title prefix**, case-insensitive,
+  defaulting to Workshop if missing or unrecognized, per the brief. The **Register link** is
+  the first line in the description starting with `Register:` (case-insensitive); that line
+  and the category prefix are both stripped from what's displayed. No component ever renders
+  event text via `dangerouslySetInnerHTML` — everything goes through normal JSX text nodes, so
+  React's default escaping is the sanitization; there is no raw-HTML rendering path to misuse.
+- **Fallback sample data** (`frontend/api/mock/events.ts`) sits in the already-established
+  mock-data location, not the `src/data/events.ts` path mentioned in the brief — this repo has
+  no `src/`, and `frontend/api/mock/` is already the agreed spot for exactly this kind of
+  thing. Dates are generated relative to "now" at module load (not hardcoded) so the fallback
+  stays meaningfully upcoming no matter when it's viewed. This is a separate, parallel system
+  from the Phase 2/3 mock-API plan described elsewhere in this file — it reads a real external
+  calendar, not a not-yet-built internal API — see `docs/api-contract.md`'s updated
+  `EventItem` section.
+- **`getEvents()` never throws** — missing `EVENTS_ICS_URL`, a failed fetch, a non-OK
+  response, or a parse error all fall back to sample data; a console warning is logged in
+  development only (`NODE_ENV !== "production"`), and a small on-page notice shows under the
+  same condition. Revalidated every 5 minutes via `fetch(..., { next: { revalidate: 300 } })`
+  plus a page-level `export const revalidate = 300` as a safety net.
+- **"Save the date" builds a real Google Calendar "add event" deep link** (`calendar.google
+  .com/calendar/render?action=TEMPLATE&...`) client-side from the event's own data — no
+  library, no API key, just a documented public URL format.
+- **New shared icons** (`SparkleIcon`, `ChevronLeftIcon`/`RightIcon`, `ClockIcon`,
+  `LocationIcon`, `CalendarIcon`) added to `icons.tsx`, following the same pattern as
+  `HeartIcon`/`CogDotIcon` from the Contact page. `SparkleIcon` duplicates what's still
+  inlined directly in `ContactOtherWays.tsx` — left that file untouched since it's outside
+  this page's scope, but it's a reasonable small cleanup for later.
+- **"See the gallery" needed a dark/plum button Contact's shared `Button` doesn't have**
+  (only `"pink"`/`"paper"` variants exist). Rather than add a third variant to the shared
+  component, used `variant="pink"` and a page-scoped override (`.ev-gallery .btn--pink { 
+  background: var(--ev-plum); }`) — gets the exact look with zero changes to `Button.tsx`.
+- **Verified**: typecheck/lint/build all clean; visually checked at 1360px and 390px (also
+  320px, no overflow); tested the real-feed code path end to end with a temporary local
+  `.ics` fixture (never committed) covering a category prefix + Register line, a plain talk,
+  an all-day event, and a multi-day event with no prefix (correctly defaulted to Workshop) —
+  all parsed, timezone-converted, and day-matched correctly, then the fixture was deleted.
+  Confirmed the hover peek tooltip also appears on real keyboard Tab focus, not just mouse
+  hover.
+
+### Flagged — not fillable here, needs the team
+
+- The real public calendar feed URL (`EVENTS_ICS_URL`) — nothing is read from a real ELi
+  calendar yet; everything shown in dev is the local fallback.
+- The real calendar "subscribe" link (`siteConfig.events.subscribeUrl`) — currently an
+  obvious placeholder.
+- The exact `Register:` link format/host the team will actually use in event descriptions.
+- Real venues — sample data uses `"[venue]"` as a placeholder location, matching the design.
+
+### Follow-up: brought over Contact's PR #1 fixes
+
+- **Merged in `feature/contact-page`'s fixes** (page renamed to just Contact, its `/contact`
+  route, real contact emails) — see "Follow-up: review feedback on PR #1" above.
+- **Switched this page's fonts to a plain `<link>` tag too**, same as Contact — it used the
+  same `next/font/google` pattern, which had the same conflict with `CLAUDE.md`'s stated
+  rule. `events.css` now uses the literal font-family names; the `--ev-font-*` variables
+  are gone.

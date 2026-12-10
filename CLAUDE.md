@@ -47,7 +47,7 @@ unclaimed.
 | About | `/about` | Placeholder | |
 | Team | `/team` | Placeholder | |
 | Programs | `/programs` | Placeholder | |
-| Events | `/events` | Placeholder | |
+| Events | `/events` | Built | — |
 | Opportunities | `/opportunities` | Placeholder | |
 | Resources | `/resources` | Placeholder | |
 | Latest updates | `/updates` | Placeholder | |
@@ -94,6 +94,12 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
 - Never write real keys/tokens/passwords anywhere — only variable names go in `.env.example`.
   No API keys belong in frontend code at all (see Security below) — a real backend sits
   between the browser and any key-requiring service.
+- **One scoped exception**: the Events page (`frontend/lib/events/ical.ts`) reads a real,
+  public, read-only Google Calendar feed server-side (a plain async function + Server
+  Component data fetch, not a Route Handler, no auth, no database) — explicitly authorized by
+  the team lead for that one feature. It's unrelated to the mock-API system above; see
+  `frontend/docs/decisions.md` ("Events page") and `docs/events-calendar.md`. Don't treat this
+  as license to add other server-side integrations without asking first.
 
 ## Design reference and tokens
 

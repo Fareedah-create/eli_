@@ -44,5 +44,7 @@ started.
   [`backend/CLAUDE.md`](backend/CLAUDE.md) for folder-specific rules).
 - [`docs/api-contract.md`](docs/api-contract.md) — the draft API contract between frontend
   and backend (not agreed yet).
+- [`docs/events-calendar.md`](docs/events-calendar.md) — how to add an event to the Events
+  page (it reads from a shared Google Calendar).
 - [`frontend/docs/decisions.md`](frontend/docs/decisions.md) — log of assumptions and
   decisions made while building the frontend.
