@@ -60,18 +60,33 @@ type Opportunity = {
 };
 ```
 
-### EventItem (draft)
+### EventItem — implemented, but for a different feature than this draft covers
+
+The Events page (`/events`) implements its own `EventItem` already — see
+`frontend/types/events.ts`. It's **not** part of this mock-API/backend-RSVP system: it reads
+a real, public, read-only Google Calendar feed server-side (`frontend/lib/events/ical.ts`),
+not mock data, and has no RSVP/auth of its own. The real, in-use shape:
 
 ```ts
+type EventCategory = "workshop" | "talk" | "hangout";
+
 type EventItem = {
   id: string;
   title: string;
-  description: string;
-  startsAt: string; // ISO datetime
+  category: EventCategory;
+  start: string; // ISO datetime (UTC instant)
+  end: string; // ISO datetime (UTC instant)
+  allDay: boolean;
   location?: string;
-  rsvpUrl?: string;
+  description: string;
+  rsvpUrl?: string; // from a "Register:" line in the calendar event's description
 };
 ```
+
+The row below (`/api/events`, `/api/events/:id/rsvp`) is still a separate, unbuilt, draft
+concept — a personalized/RSVP-able events list on mock data for Phase 3, distinct from this
+public calendar display. See `frontend/docs/decisions.md` ("Events page") and
+`docs/events-calendar.md` for how the real calendar integration works.
 
 ## Endpoints (draft)
 

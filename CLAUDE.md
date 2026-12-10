@@ -34,8 +34,9 @@ backend to run yet — see `backend/CLAUDE.md`.
 One route per planned page, under `frontend/app/`. Only Home is built; the rest render the
 shared `PagePlaceholder` component until designed — don't invent content for a placeholder
 page, just wire up the route if it doesn't exist yet. The Header's nav still points at the
-Home-page anchors (`/#about`, `/#departments`, `/#teams`, `/#join`), not the new placeholder
-pages — see `frontend/docs/decisions.md` for why.
+core destination routes; the Join button links to the Home-page `/#join` section. Most
+destination routes are placeholders until their page owners finish them — see
+`frontend/docs/decisions.md` for the navigation decision.
 
 Fill in the Owner column as pages are claimed (GitHub username or name); leave a row blank if
 unclaimed.
@@ -46,21 +47,21 @@ unclaimed.
 | About | `/about` | Built | Tiara |
 | Team | `/team` | Placeholder | |
 | Programs | `/programs` | Placeholder | |
-| Events | `/events` | Placeholder | |
+| Events | `/events` | Built | — |
 | Opportunities | `/opportunities` | Placeholder | |
 | Resources | `/resources` | Placeholder | |
 | Latest updates | `/updates` | Placeholder | |
 | Join us | `/join` | Placeholder | |
 | Gallery | `/gallery` | Built (photos pending) | Tiara |
 | Sponsors | `/sponsors` | Placeholder | |
-| Contact and FAQ | `/contact-faq` | Placeholder | |
+| Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
 | Admin | `/admin` | Placeholder (Phase 2) | |
 
 ### Phases (build in order, don't start the next until the current one is done)
 
-1. **Phase 1 — public landing page.** Done. Matches `frontend/reference/` at 320–1280px, on
-   the Home route.
+1. **Phase 1 — public landing page.** Built on the Home route, adapted into a concise hub
+   with direct links to the planned destination pages.
 2. **Phase 2 — auth screens** (sign up, log in, forgot password: UI + client-side validation
    only) then onboarding (department, level, interests). Not started — `/login` and `/admin`
    are currently placeholders.
@@ -93,6 +94,12 @@ assistant, gamification, admin tools, dark mode, payments, push notifications.
 - Never write real keys/tokens/passwords anywhere — only variable names go in `.env.example`.
   No API keys belong in frontend code at all (see Security below) — a real backend sits
   between the browser and any key-requiring service.
+- **One scoped exception**: the Events page (`frontend/lib/events/ical.ts`) reads a real,
+  public, read-only Google Calendar feed server-side (a plain async function + Server
+  Component data fetch, not a Route Handler, no auth, no database) — explicitly authorized by
+  the team lead for that one feature. It's unrelated to the mock-API system above; see
+  `frontend/docs/decisions.md` ("Events page") and `docs/events-calendar.md`. Don't treat this
+  as license to add other server-side integrations without asking first.
 
 ## Design reference and tokens
 
@@ -131,7 +138,7 @@ Server Component otherwise.
 ## Code conventions
 
 - **Pages** live at `frontend/app/<route>/page.tsx` (Next.js App Router convention) —
-  route folders are lowercase, hyphenated if multi-word (e.g. `contact-faq/`). A page should
+  route folders are lowercase, hyphenated if multi-word (e.g. `my-new-page/`). A page should
   stay thin: compose components, don't put large chunks of markup/logic directly in it.
 - **Components** live flat in `frontend/components/`, one component per file, filename
   matching the exported component in PascalCase (`Hero.tsx` exports `Hero`). No subfolders
@@ -210,3 +217,5 @@ Builds, typechecks, and lints cleanly. Matches the reference at phone/tablet/des
 Nothing on desktop is missing on mobile. Loading/empty/error states exist where data is
 involved, through `frontend/api/client.ts` only. Uses tokens only. No backend code. No
 secrets committed. Decisions worth remembering are logged in `frontend/docs/decisions.md`.
+
+.
