@@ -201,3 +201,24 @@
   everywhere else on the site.
 - **Input/textarea borders already matched** the design's `rgba(59,31,43,.3)` from the
   original build — no change needed there.
+
+### Follow-up: review feedback on PR #1
+
+- **Renamed the page from "Contact and FAQ" to just "Contact"**, route from `/contact-faq`
+  to `/contact` (folder renamed, `frontend/app/contact/page.tsx`). A reviewer pointed out the
+  page is called Contact & FAQ but only covers Contact, with no FAQ content — the team lead's
+  call was to drop "FAQ" from the name rather than add placeholder FAQ content. Updated the
+  page table in `CLAUDE.md` and the route list in `README.md` to match.
+- **Switched this page's fonts from `next/font/google` to a plain `<link>` tag**, matching
+  how the root layout loads its own fonts — a reviewer flagged that using `next/font` here
+  conflicted with `CLAUDE.md`'s stated rule ("fonts load via a plain `<link>`... deliberately
+  not `next/font`"). The original reasoning was that the rule only meant the site's shared
+  Nightly/Space Grotesk fonts, not every page's fonts — but the rule as written doesn't say
+  that, so rather than relitigate it, switched to match it exactly. Same visual result
+  (Bricolage Grotesque / DM Sans, same weights); `contact.css` now references the literal
+  font-family names instead of `next/font`'s generated CSS variables, and the `--cp-font-*`
+  variables are gone. The Events page copied this same pattern and needs the same fix.
+- **Replaced the placeholder contact emails with the real ones**: `generalEmail` is now
+  `eliunilag@gmail.com`, `sponsorshipEmail` is `sponsorship.eliunilag@gmail.com` (both in
+  `frontend/config/siteConfig.ts`). These need to be copied over to the Events branch too,
+  since it was built on top of this one.
