@@ -210,3 +210,5 @@ Builds, typechecks, and lints cleanly. Matches the reference at phone/tablet/des
 Nothing on desktop is missing on mobile. Loading/empty/error states exist where data is
 involved, through `frontend/api/client.ts` only. Uses tokens only. No backend code. No
 secrets committed. Decisions worth remembering are logged in `frontend/docs/decisions.md`.
+
+.
