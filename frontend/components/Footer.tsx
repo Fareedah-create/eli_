@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { href: "/about", label: "About ELi" },
-  { href: "/programs", label: "Programmes" },
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
   { href: "/resources", label: "Resources" },
@@ -10,7 +9,7 @@ const FOOTER_LINKS = [
   { href: "/updates", label: "Latest updates" },
   { href: "/gallery", label: "Gallery" },
   { href: "/sponsors", label: "Sponsors" },
-  { href: "/contact-faq", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const SOCIAL_LINKS = [

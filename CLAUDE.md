@@ -46,7 +46,6 @@ unclaimed.
 | Home | `/` | Built | — |
 | About | `/about` | Built | Tiara |
 | Team | `/team` | Placeholder | |
-| Programs | `/programs` | Placeholder | |
 | Events | `/events` | Built | — |
 | Opportunities | `/opportunities` | Placeholder | |
 | Resources | `/resources` | Placeholder | |
@@ -57,6 +56,9 @@ unclaimed.
 | Contact | `/contact` | Built | — |
 | Login | `/login` | Placeholder (Phase 2) | |
 | Admin | `/admin` | Placeholder (Phase 2) | |
+
+`/programs` permanently redirects to `/events`; ELI treats programmes and events as one
+destination, so there is no separate Programs page.
 
 ### Phases (build in order, don't start the next until the current one is done)
 
