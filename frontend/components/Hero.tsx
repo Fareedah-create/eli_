@@ -27,8 +27,8 @@ export default function Hero() {
             of it.
           </p>
           <div className="hero__actions">
-            <Button variant="pink" size="lg" href="/programs">
-              Explore programmes
+            <Button variant="pink" size="lg" href="/events">
+              Explore events
             </Button>
             <Button variant="paper" size="lg" href="/opportunities">
               Find opportunities

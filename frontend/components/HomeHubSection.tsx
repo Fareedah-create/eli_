@@ -3,10 +3,10 @@ import Section from "./Section";
 
 const DESTINATIONS = [
   {
-    title: "Programmes",
-    description: "Workshops, outreach and initiatives for women in engineering.",
-    href: "/programs",
-    linkLabel: "Explore programmes",
+    title: "Gallery",
+    description: "See the people, projects and moments behind ELi.",
+    href: "/gallery",
+    linkLabel: "Visit the gallery",
     color: "pink",
   },
   {
@@ -33,8 +33,7 @@ export default function HomeHubSection() {
           Find your next step
         </h2>
         <p className="section__lede">
-          Get to know ELi, take part in a programme, or find an opportunity made for your next
-          move.
+          Get to know ELi, find an event, or explore an opportunity for your next move.
         </p>
       </div>
 
